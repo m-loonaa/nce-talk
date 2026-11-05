@@ -42,6 +42,7 @@ function useThreadListAdapters() {
               'Content-Type': 'application/json',
             },
             body: JSON.stringify({
+              id: fmt.getId(item.message),
               parentId: item.parentId,
               format: fmt.format,
               content: fmt.encode(item),

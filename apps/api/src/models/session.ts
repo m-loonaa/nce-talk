@@ -43,7 +43,7 @@ class Message
   extends Model<InferAttributes<Message>, InferCreationAttributes<Message>>
   implements MessageEntity
 {
-  declare id: CreationOptional<string>
+  declare id: string
   declare threadId: ForeignKey<Session['id']>
   declare parentId: string
   declare format: string
@@ -103,9 +103,8 @@ SessionItem.init(
 Message.init(
   {
     id: {
-      type: DataTypes.BIGINT,
+      type: DataTypes.STRING,
       primaryKey: true,
-      autoIncrement: true,
     },
     threadId: {
       type: DataTypes.UUID,
