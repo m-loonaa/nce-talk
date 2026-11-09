@@ -103,6 +103,9 @@ export const threadListAdapter: RemoteThreadListAdapter = {
       const { title } = await fetch(`/api/chat/threads/${remoteId}/title`, {
         method: 'POST',
         body: JSON.stringify({ messages }),
+        headers: {
+          'Content-Type': 'application/json',
+        },
       }).then((r) => r.json())
       controller.appendText(title)
     })

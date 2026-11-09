@@ -6,7 +6,7 @@
     "#*": "./src/*"
   },
   "scripts": {
-    "dev": "node --watch src/index.ts",
+    "dev": "node --env-file=.env --watch src/index.ts",
     "typecheck": "tsc --noEmit",
     "db:generate": "sequelize-cli migration:generate --name",
     "db:migrate": "sequelize-cli db:migrate"

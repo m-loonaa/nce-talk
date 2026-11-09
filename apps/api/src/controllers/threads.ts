@@ -1,5 +1,9 @@
 import type { Request, Response } from 'express'
+import { run } from '@openai/agents'
+import type { UIMessage } from 'ai'
 import { Session, Message } from '#models/index.ts'
+import { toAgentInput } from '#lib/message-converters.ts'
+import { titleAgent } from '#agents/index.ts'
 import type { SessionEntity, MessageEntity } from '@nce-talk/types'
 
 const getThreads = async (req: Request, res: Response) => {
@@ -15,6 +19,15 @@ const createThread = async (req: Request, res: Response) => {
   const userId = req.userId
   const session = await Session.create({ userId })
   return res.json(session)
+}
+
+const deleteThread = async (req: Request<{ id: string }>, res: Response) => {
+  const {
+    userId,
+    params: { id },
+  } = req
+  await Session.destroy({ where: { id, userId } })
+  return res.sendStatus(204)
 }
 
 const updateThread = async (
@@ -80,10 +93,25 @@ const createThreadMessage = async (
   return res.sendStatus(204)
 }
 
+const generateThreadTitle = async (
+  req: Request<{ id: string }, unknown, { messages?: UIMessage[] }>,
+  res: Response,
+) => {
+  const DEFAULT_TITLE = 'New Chat'
+  const messages = Array.isArray(req.body.messages) ? req.body.messages : []
+  const input = toAgentInput(messages.slice(0, 2))
+
+  const result = await run(titleAgent, input)
+  const title = result.finalOutput?.title ?? DEFAULT_TITLE
+  return res.json({ title })
+}
+
 export {
   getThreads,
   createThread,
+  deleteThread,
   updateThread,
   getThreadMessages,
   createThreadMessage,
+  generateThreadTitle,
 }
