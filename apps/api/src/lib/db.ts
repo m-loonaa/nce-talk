@@ -1,16 +1,17 @@
 import { Sequelize } from 'sequelize'
 import { DATABASE_URL } from '#lib/config.ts'
 
-const sequelize = new Sequelize(DATABASE_URL)
+const sequelize = new Sequelize(DATABASE_URL, { logging: false })
 
 const connectToDatabase = async () => {
   try {
     await sequelize.authenticate()
     console.log('connected to the database')
   } catch (err) {
-    console.error(err)
-    return process.exit(1)
+    console.error('failed to connect to the database', err)
   }
 }
 
-export { sequelize, connectToDatabase }
+const closeDatabase = () => sequelize.close()
+
+export { sequelize, connectToDatabase, closeDatabase }

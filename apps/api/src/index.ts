@@ -1,12 +1,14 @@
 import { PORT } from '#lib/config.ts'
 import app from './app.ts'
-import { connectToDatabase } from '#lib/db.ts'
+import { connectToDatabase, closeDatabase } from '#lib/db.ts'
 
-const start = async () => {
-  await connectToDatabase()
-  app.listen(PORT, () => {
-    console.log(`Example app listening on port ${PORT}`)
-  })
+const server = app.listen(PORT, () => {
+  console.log(`Listening on port ${PORT}`)
+})
+void connectToDatabase()
+
+const shutdown = () => {
+  server.close(() => void closeDatabase().then(() => process.exit(0)))
 }
-
-void start()
+process.on('SIGINT', shutdown)
+process.on('SIGTERM', shutdown)

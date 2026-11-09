@@ -64,3 +64,5 @@
 - [ ] [Agent Skills](https://academy.claude.com/courses/introduction-to-agent-skills)
 - MCP servers
 - [Hooks](https://academy.claude.com/courses/claude-code-101/hooks)
+
+# [Coding Agent Over-engineering](https://github.com/multica-ai/andrej-karpathy-skills)
