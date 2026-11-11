@@ -7,7 +7,7 @@ import { Show, UserButton } from '@clerk/nextjs'
 export default function Page() {
   return (
     <RuntimeProvider>
-      <SidebarProvider>
+      <SidebarProvider className="h-svh overflow-hidden">
         <ThreadListSidebar />
         <SidebarInset>
           <Show when="signed-in">
@@ -15,8 +15,7 @@ export default function Page() {
               <UserButton />
             </div>
           </Show>
-
-          <Thread />
+          <Thread className="flex-1 overflow-auto" />
         </SidebarInset>
       </SidebarProvider>
     </RuntimeProvider>

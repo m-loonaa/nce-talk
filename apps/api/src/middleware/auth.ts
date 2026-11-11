@@ -7,7 +7,7 @@ import {
 import { NODE_ENV } from '#lib/config.ts'
 
 const options: ClerkMiddlewareOptions =
-  NODE_ENV === 'development' ? { clockSkewInMs: 60 * 1000 } : {}
+  NODE_ENV === 'development' ? { clockSkewInMs: 90 * 1000 } : {}
 
 const clerk = clerkMiddleware(options)
 

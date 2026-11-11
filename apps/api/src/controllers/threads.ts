@@ -103,6 +103,7 @@ const generateThreadTitle = async (
 
   const result = await run(titleAgent, input)
   const title = result.finalOutput?.title ?? DEFAULT_TITLE
+  await Session.update({ title }, { where: { id: req.params.id } })
   return res.json({ title })
 }
 

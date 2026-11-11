@@ -2,7 +2,7 @@ import { clerkMiddleware } from '@clerk/nextjs/server'
 import type { ClerkMiddlewareOptions } from '@clerk/nextjs/server'
 
 const options: ClerkMiddlewareOptions =
-  process.env.NODE_ENV === 'development' ? { clockSkewInMs: 60 * 1000 } : {}
+  process.env.NODE_ENV === 'development' ? { clockSkewInMs: 90 * 1000 } : {}
 
 export default clerkMiddleware(options)
 

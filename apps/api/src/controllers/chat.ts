@@ -21,6 +21,10 @@ const chat = async (
   await pipeUIMessageStreamToResponse({
     response: res,
     stream: createAiSdkUiMessageStream(result),
+    // `no-transform` stops the Next.js rewrite proxy from gzipping this SSE
+    // response; gzip buffers the stream until it ends, so the client would
+    // only see the answer after it is fully generated.
+    headers: { 'cache-control': 'no-cache, no-transform' },
   })
 }
 

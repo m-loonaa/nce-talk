@@ -77,18 +77,21 @@ export const threadListAdapter: RemoteThreadListAdapter = {
     await fetch(`/api/chat/threads/${remoteId}`, {
       method: 'PATCH',
       body: JSON.stringify({ title }),
+      headers: { 'Content-Type': 'application/json' },
     })
   },
   async archive(remoteId) {
     await fetch(`/api/chat/threads/${remoteId}`, {
       method: 'PATCH',
       body: JSON.stringify({ status: 'archived' }),
+      headers: { 'Content-Type': 'application/json' },
     })
   },
   async unarchive(remoteId) {
     await fetch(`/api/chat/threads/${remoteId}`, {
       method: 'PATCH',
       body: JSON.stringify({ status: 'regular' }),
+      headers: { 'Content-Type': 'application/json' },
     })
   },
   async delete(remoteId) {
