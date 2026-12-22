@@ -224,9 +224,7 @@ const ThreadRoot: FC<{
             data-slot="aui_message-group"
             className="mb-14 flex flex-col gap-y-6 empty:hidden"
           >
-            <ThreadPrimitive.Messages>
-              {() => <ThreadMessage />}
-            </ThreadPrimitive.Messages>
+            <ThreadMessages />
           </div>
 
           <ThreadPrimitive.ViewportFooter
@@ -260,6 +258,26 @@ const ThreadMessage: FC = () => {
   if (isSpoken) return <SpokenMessage />
   if (role === 'user') return <UserMessage />
   return <AssistantMessageComponent />
+}
+
+const threadMessageComponents = { Message: ThreadMessage }
+
+// Keyed by index instead of message id: when the optimistic assistant
+// placeholder is replaced by the streamed message (a different id), the
+// same DOM node is kept, so the turnAnchor="top" reserve never drops to 0
+// for a frame and the viewport does not jump to the previous answer.
+// The thread id in the key still remounts everything on thread switch, so
+// reused nodes never show the previous thread's text.
+const ThreadMessages: FC = () => {
+  const threadId = useAuiState((s) => s.threadListItem.id)
+  const count = useAuiState((s) => s.thread.messages.length)
+  return Array.from({ length: count }, (_, index) => (
+    <ThreadPrimitive.MessageByIndex
+      key={`${threadId}:${index}`}
+      index={index}
+      components={threadMessageComponents}
+    />
+  ))
 }
 
 type VoiceRunPosition = 'single' | 'start' | 'middle' | 'end'

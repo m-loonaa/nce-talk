@@ -9,16 +9,19 @@ import {
 
 import { threadListAdapter } from '@/lib/thread-adapter'
 
+function useThreadRuntime() {
+  return useChatRuntime({
+    transport: new AssistantChatTransport({
+      api: '/api/chat',
+    }),
+  })
+}
+
 export function RuntimeProvider({
   children,
 }: Readonly<{ children: ReactNode }>) {
   const runtime = useRemoteThreadListRuntime({
-    runtimeHook: () =>
-      useChatRuntime({
-        transport: new AssistantChatTransport({
-          api: '/api/chat',
-        }),
-      }),
+    runtimeHook: useThreadRuntime,
     adapter: threadListAdapter,
   })
   return (
